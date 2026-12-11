@@ -1,0 +1,22 @@
+-- V2__seed_categories.sql
+INSERT INTO categories (id, name, slug, description, sort_order) VALUES
+  (gen_random_uuid(), 'Romance',                   'romance',                   'Love stories and romantic fiction',         1),
+  (gen_random_uuid(), 'Mystery',                   'mystery',                   'Crime, detective, and thriller books',       2),
+  (gen_random_uuid(), 'Science Fiction',           'science-fiction',           'Futuristic and speculative fiction',         3),
+  (gen_random_uuid(), 'Fantasy',                   'fantasy',                   'Magic, mythical worlds, and epic quests',    4),
+  (gen_random_uuid(), 'Historical Fiction',        'historical-fiction',        'Stories set in historical periods',          5),
+  (gen_random_uuid(), 'Biography',                 'biography',                 'Life stories of real people',                6),
+  (gen_random_uuid(), 'Self-Help',                 'self-help',                 'Personal development and improvement',       7),
+  (gen_random_uuid(), 'Memoir',                    'memoir',                    'Personal narratives and memoirs',            8),
+  (gen_random_uuid(), 'Travel',                    'travel',                    'Travel writing and adventure',               9),
+  (gen_random_uuid(), 'Cooking',                   'cooking',                   'Cookbooks and culinary guides',             10),
+  (gen_random_uuid(), 'Children''s',               'childrens',                 'Books for young children',                  11),
+  (gen_random_uuid(), 'Young Adult',               'young-adult',               'Books for teenage readers',                 12),
+  (gen_random_uuid(), 'Comics & Graphic Novels',   'comics-graphic-novels',     'Sequential art and graphic storytelling',   13),
+  (gen_random_uuid(), 'Poetry',                    'poetry',                    'Poems and collections',                     14),
+  (gen_random_uuid(), 'Drama',                     'drama',                     'Plays and dramatic works',                  15),
+  (gen_random_uuid(), 'Science',                   'science',                   'Popular science and nature',                16),
+  (gen_random_uuid(), 'Philosophy',                'philosophy',                'Philosophical works and thought',           17),
+  (gen_random_uuid(), 'Religion',                  'religion',                  'Religious and spiritual texts',             18),
+  (gen_random_uuid(), 'Language Learning',         'language-learning',         'Books for learning new languages',          19),
+  (gen_random_uuid(), 'Business & Economics',      'business-economics',        'Business strategy and economics',           20);

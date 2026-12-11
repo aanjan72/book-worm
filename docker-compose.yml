@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bookworm-postgres
+    environment:
+      POSTGRES_DB: book_worm
+      POSTGRES_USER: bookworm
+      POSTGRES_PASSWORD: bookworm_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookworm -d book_worm"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bookworm-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/book_worm
+      SPRING_DATASOURCE_USERNAME: bookworm
+      SPRING_DATASOURCE_PASSWORD: bookworm_dev
+      BOOKWORM_JWT_SECRET: bookworm-docker-secret-key-at-least-256-bits-long-change-me
+      BOOKWORM_JWT_EXPIRATION_MS: 86400000
+      BOOKWORM_JWT_REFRESH_EXPIRATION_MS: 604800000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: bookworm-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
