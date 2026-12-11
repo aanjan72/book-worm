@@ -67,3 +67,12 @@ The seed migration creates a local administrator account. Check `backend/src/mai
 ## Capstone submission
 
 The project files support the implementation walkthrough, but the owner still needs to run the app in their environment, generate and review ICA tests, push to their personal GitHub repository, grant manager access, record the demonstration, submit it for manager review, and mark the learning activity complete.
+
+
+## Live Application
+
+- Backend API: http://localhost:8080
+- Frontend: http://localhost:5173
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- API Health: http://localhost:8080/actuator/health
+
